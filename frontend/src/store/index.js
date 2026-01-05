@@ -1,11 +1,11 @@
 import { createStore } from "vuex"
 
 export default createStore({
-	state: {
-		// Define your state here
-	},
+	state: () => ({
+		user: null,
+	}),
 	getters: {
-		// Define your getters here
+		roles: (state) => state.user?.roles || [],
 	},
 	mutations: {
 		// Define your mutations here

@@ -9,7 +9,8 @@ export class InitialUserRoleSetup1680000000000 implements MigrationInterface {
                 CREATE TABLE IF NOT EXISTS users (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     username TEXT NOT NULL UNIQUE,
-                    role TEXT NOT NULL DEFAULT 'User',
+                    role TEXT NOT NULL DEFAULT '["User"]',
+                    status TEXT CHECK( pType IN ('Enabled','Disabled','Deleted') )   NULL DEFAULT 'Enabled'
                     status INTEGER NULL
                 )
             `);

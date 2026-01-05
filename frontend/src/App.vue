@@ -10,6 +10,7 @@
 import { computed } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import Navbar from "./components/Navbar.vue"
+const auth = useAuthStore();
 
 const route = useRoute()
 const router = useRouter()

@@ -23,7 +23,7 @@ const handleLogin = async () => {
 		error.value = ""
 
 		const response = await axios.post(`/api/users/login/${username.value}`)
-
+        auth.user = response.data.user;
 		if (response.data) {
 			router.push({
 				path: "/home",
@@ -31,6 +31,7 @@ const handleLogin = async () => {
 			})
 		}
 	} catch (err) {
+		auth.user = null
 		error.value =
 			err.response?.data?.message || "Login failed. Please try again."
 	}

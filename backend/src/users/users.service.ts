@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from './users.entity';
+import { User, UserStatus } from './users.entity';
 
 @Injectable()
 export class UsersService {
@@ -11,6 +11,6 @@ export class UsersService {
   ) {}
 
   findByUsername(username: string): Promise<User | null> {
-    return this.usersRepository.findOneBy({ username });
+       return this.usersRepository.findOneBy({ username });
   }
 }
